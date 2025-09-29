@@ -1,14 +1,22 @@
-# Farm Game Bot (Railway Edition)
+# 🌱 Telegram Farm Bot
 
-Это упрощённая версия телеграм-фермы для запуска на [Railway.app](https://railway.app).
+Ферма-бот для Telegram с SQLite, написанный на Python + aiogram + FastAPI.  
+Разворачивается бесплатно на [Koyeb](https://www.koyeb.com).
 
-## 🚀 Запуск
+## 🚀 Деплой на Koyeb
 
-1. Создайте репозиторий на GitHub и загрузите туда файлы проекта.
-2. На Railway создайте **New Project** → **Deploy from GitHub repo**.
-3. Добавьте переменные окружения в Settings → Variables:
-   - `BOT_TOKEN` = токен от BotFather
-   - `ADMIN_TOKEN` = секретный ключ
-4. Нажмите Deploy 🚀
+1. Создай новый репозиторий на GitHub и загрузи файлы (`main.py`, `requirements.txt`, `Dockerfile`, `README.md`)
+2. В Koyeb создай новый сервис (**Create Web Service**) и подключи свой репозиторий
+3. В переменные окружения добавь `BOT_TOKEN=твой_токен`
+4. Deploy → сервис доступен по адресу https://имя-сервиса.koyeb.app
+5. Настрой webhook:
+   ```bash
+   curl "https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://имя-сервиса.koyeb.app/webhook"
+   ```
 
-После этого бот сразу заработает в Telegram.
+## 🛠 Команды бота
+- `/start` — регистрация
+- `/farm` — показать поля и баланс
+- `/shop` — магазин семян
+- `/daily` — ежедневный бонус
+
